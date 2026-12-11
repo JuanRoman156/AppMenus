@@ -22,7 +22,6 @@ class PlatoDialogFragment : DialogFragment() {
             args.putString("descripcion", plato?.descripcion ?: "")
             args.putString("ingredientes", plato?.ingredientes ?: "")
             args.putString("preparacion", plato?.preparacion ?: "")
-            args.putInt("imagen", plato?.imagenResId ?: 0)
 
             fragment.arguments = args
             return fragment
@@ -71,10 +70,6 @@ class PlatoDialogFragment : DialogFragment() {
             "Preparación"
         )
 
-        val imagen = crearCampo(
-            "",
-            "Nombre de imagen en drawable (opcional)"
-        )
 
         return AlertDialog.Builder(requireContext())
             .setTitle(
@@ -113,10 +108,6 @@ class PlatoDialogFragment : DialogFragment() {
                             resultado.putString("descripcion", descripcionTexto)
                             resultado.putString("ingredientes", ingredientesTexto)
                             resultado.putString("preparacion", preparacionTexto)
-                            resultado.putString(
-                                "imagen",
-                                imagen.text.toString().trim()
-                            )
 
                             parentFragmentManager.setFragmentResult(
                                 "resultadoPlato",
